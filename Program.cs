@@ -10,7 +10,6 @@ public class MontyHallTester
     // Must use thread-safe rand: https://web.archive.org/web/20160326010328/http://blogs.msdn.com/b/pfxteam/archive/2009/02/19/9434171.aspx
     private static readonly int DOOR_AMOUNT = 3;
     private static readonly int CORE_NUM = Environment.ProcessorCount;
-    //private static readonly int TOTAL_GUESSES = 10000000;
     private static readonly decimal SWAPPING_PERCENTAGE = 66.6M;
     private static readonly decimal NOT_SWAPPING_PERCENTAGE = 33.3M;
 
@@ -61,12 +60,30 @@ public class MontyHallTester
 
     public static void Main(string[] args)
     {
-        RootCommand test = new RootCommand();
+        int totalGuesses = 1000;
 
-        Double swappingCorrectPercentage = (MontyHallRunner(true) / (TOTAL_GUESSES * 1.0)) * 100.0;
+        RootCommand rootCommand = new("Program for simulating Monty Hall problem with and without swapping")
+        {
+            new Option<int>("--guesses")
+            {
+                Description = "Amount of guesses to simulate for both the swapping and non-swapping scenarios"
+            }
+        };
+
+        rootCommand.SetAction(parseResult =>
+        {
+            totalGuesses = parseResult.GetValue<int>("--guesses");
+        });
+
+        ParseResult parseResult = rootCommand.Parse(args);
+        parseResult.Invoke();
+
+        Console.WriteLine($"Number of guesses: {totalGuesses}");
+
+        Double swappingCorrectPercentage = (MontyHallRunner(totalGuesses, true) * 1.0 / (totalGuesses * 1.0)) * 100.0;
         Console.WriteLine($"Percentage of correct guesses when swapping: {swappingCorrectPercentage}% vs expected amount of {SWAPPING_PERCENTAGE}%");
 
-        Double nonSwapCorrectPercentage = (MontyHallRunner(false) / (TOTAL_GUESSES * 1.0)) * 100.0;
+        Double nonSwapCorrectPercentage = (MontyHallRunner(totalGuesses, false) * 1.0 / (totalGuesses * 1.0)) * 100.0;
         Console.WriteLine($"Percentage of correct guesses when not swapping: {nonSwapCorrectPercentage}% vs expected amount of {NOT_SWAPPING_PERCENTAGE}%");
     }
 }

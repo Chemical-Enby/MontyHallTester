@@ -1,4 +1,6 @@
 # MontyHallTester
+## Command Line Usage
+MontyHallTester.exe --guesses [int]
+Use --guesses to adjust how many runs are simulated for each
 ## TODO
-- Command line argument fetching
 - Runtime argument fetching

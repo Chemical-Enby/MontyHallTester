@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "MontyHallTester": {
+      "commandName": "Project",
+      "commandLineArgs": "--guesses 100000"
+    },
+    "Testing_Cmd_Args": {
+      "commandName": "Project",
+      "commandLineArgs": "--guesses 10"
+    }
+  }
+}
