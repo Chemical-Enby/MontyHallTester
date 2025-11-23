@@ -1,13 +1,17 @@
-﻿using System.ComponentModel;
+﻿using System.CommandLine;
+using System.CommandLine.Parsing;
+using System.ComponentModel;
 using System.Security.Cryptography;
+
+namespace MontyHall;
 
 public class MontyHallTester
 {
     // Must use thread-safe rand: https://web.archive.org/web/20160326010328/http://blogs.msdn.com/b/pfxteam/archive/2009/02/19/9434171.aspx
     private static readonly int DOOR_AMOUNT = 3;
     private static readonly int CORE_NUM = Environment.ProcessorCount;
-    private static readonly int TOTAL_GUESSES = 10000000;
-    private static readonly decimal SWAPPING_PERCENTAGE = 50.0M;
+    //private static readonly int TOTAL_GUESSES = 10000000;
+    private static readonly decimal SWAPPING_PERCENTAGE = 66.6M;
     private static readonly decimal NOT_SWAPPING_PERCENTAGE = 33.3M;
 
     private static bool MontyHallGame(bool isSwapping)
@@ -30,7 +34,7 @@ public class MontyHallTester
         return doorPicked == prizeDoor;
     }
 
-    private static int MontyHallRunner(bool isSwapping)
+    private static int MontyHallRunner(int totalGuesses, bool isSwapping)
     {
         int correctGuesses = 0;
         Task[] tasks = new Task[CORE_NUM];
@@ -41,7 +45,7 @@ public class MontyHallTester
             tasks[taskNumber] = Task.Factory.StartNew(
                 () =>
                 {
-                    for (int i = 0; i < (TOTAL_GUESSES / CORE_NUM); i++)
+                    for (int i = 0; i < (totalGuesses / CORE_NUM); i++)
                     {
                         if (MontyHallGame(isSwapping))
                         {
@@ -57,6 +61,8 @@ public class MontyHallTester
 
     public static void Main(string[] args)
     {
+        RootCommand test = new RootCommand();
+
         Double swappingCorrectPercentage = (MontyHallRunner(true) / (TOTAL_GUESSES * 1.0)) * 100.0;
         Console.WriteLine($"Percentage of correct guesses when swapping: {swappingCorrectPercentage}% vs expected amount of {SWAPPING_PERCENTAGE}%");
 
