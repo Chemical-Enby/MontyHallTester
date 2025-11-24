@@ -35,16 +35,18 @@ public class MontyHallTester
 
     private static int MontyHallRunner(int totalGuesses, bool isSwapping)
     {
+        int tasksToSpawn = CORE_NUM > totalGuesses ? totalGuesses : CORE_NUM;
+
         int correctGuesses = 0;
-        Task[] tasks = new Task[CORE_NUM];
+        Task[] tasks = new Task[tasksToSpawn];
 
         // Make as many tasks as there are cores and run totalGuesses / coreNum amount of guesses on each one
-        for (int taskNumber = 0; taskNumber < CORE_NUM; taskNumber++)
+        for (int taskNumber = 0; taskNumber < tasksToSpawn; taskNumber++)
         {
             tasks[taskNumber] = Task.Factory.StartNew(
                 () =>
                 {
-                    for (int i = 0; i < (totalGuesses / CORE_NUM); i++)
+                    for (int i = 0; i < (totalGuesses / tasksToSpawn); i++)
                     {
                         if (MontyHallGame(isSwapping))
                         {
