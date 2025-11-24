@@ -12,6 +12,7 @@ public class MontyHallTester
     private static readonly int CORE_NUM = Environment.ProcessorCount;
     private static readonly decimal SWAPPING_PERCENTAGE = 66.6M;
     private static readonly decimal NOT_SWAPPING_PERCENTAGE = 33.3M;
+    private static readonly int DEFAULT_GUESS_AMOUNT = 1000;
 
     private static bool MontyHallGame(bool isSwapping)
     {
@@ -62,7 +63,7 @@ public class MontyHallTester
 
     public static void Main(string[] args)
     {
-        int totalGuesses = 1000;
+        int totalGuesses = DEFAULT_GUESS_AMOUNT;
 
         RootCommand rootCommand = new("Program for simulating Monty Hall problem with and without swapping")
         {
@@ -80,7 +81,13 @@ public class MontyHallTester
         ParseResult parseResult = rootCommand.Parse(args);
         parseResult.Invoke();
 
-        Console.WriteLine($"Number of guesses: {totalGuesses}");
+        if (totalGuesses < 0)
+        {
+            Console.WriteLine($"Invalid number of {totalGuesses}, defaulting to {DEFAULT_GUESS_AMOUNT}");
+            totalGuesses = DEFAULT_GUESS_AMOUNT;
+        }
+
+        Console.WriteLine($"Number of guesses on each simulation: {totalGuesses}");
 
         Double swappingCorrectPercentage = (MontyHallRunner(totalGuesses, true) * 1.0 / (totalGuesses * 1.0)) * 100.0;
         Console.WriteLine($"Percentage of correct guesses when swapping: {swappingCorrectPercentage}% vs expected amount of {SWAPPING_PERCENTAGE}%");

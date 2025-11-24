@@ -2,7 +2,7 @@
   "profiles": {
     "MontyHallTester": {
       "commandName": "Project",
-      "commandLineArgs": "--guesses 10"
+      "commandLineArgs": "--guesses fdaf"
     },
     "Testing_Cmd_Args": {
       "commandName": "Project",
