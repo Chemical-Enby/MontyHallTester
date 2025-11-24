@@ -7,7 +7,9 @@ dotnet add package System.CommandLine --prerelease
 ```
 
 ## Command Line Usage
+```console
 MontyHallTester.exe --guesses [int]
+```
 
 Use --guesses to adjust how many runs are simulated for each
 
